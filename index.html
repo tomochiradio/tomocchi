@@ -1,7 +1,17 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>鏡餅ペット</title>
+<title>ともッチ βバージョン</title>
+<meta name="description" content="鏡餅の中のお嫁さんと仲良くなるバーチャルペット">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ともッチ βバージョン">
+<meta property="og:description" content="鏡餅の中のお嫁さんと仲良くなるバーチャルペット">
+<meta property="og:url" content="https://tomochiradio.github.io/tomocchi/">
+<meta property="og:image" content="https://tomochiradio.github.io/tomocchi/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tomochiradio.github.io/tomocchi/ogp.jpg">
 <style>
 :root{--bg:#f7d9dc;--bg2:#f0b8c4;--ink:#4a3a5e}
 @media (prefers-color-scheme:dark){:root{--bg:#2b1c2c;--bg2:#4a2a3c;--ink:#f3dff0}}
@@ -112,7 +122,7 @@ function wake(){var s=Date.now()-lastAct>60000;lastAct=Date.now();if(s&&S.intro)
 function nstate(){var n=Date.now(),lf=(FOOD_GONE-(n-S.fed))/H,lc=(DIRT_GONE-(n-S.cleaned))/H;
  return{warn:(n-S.fed)>FOOD_WARN||(n-S.cleaned)>DIRT_WARN,left:Math.min(lf,lc),why:lf<=lc?"food":"dirt"};}
 function goHome(why){S.gone=1;S.why=why;offer=null;sub=0;anim=null;G=null;Q=[];note="";noteT=0;SFX.sad();save();ui();}
-function restart(){{S=fresh();last=0;anim=null;G=null;Q=[];iT=0;iPh=-1;wx=tx=80;warned=0;save();ui();}}
+function restart(){if(confirm("むかえに いって はじめからにしますか？")){S=fresh();last=0;anim=null;G=null;Q=[];iT=0;iPh=-1;wx=tx=80;warned=0;save();ui();}}
 function act(){
   if(mi===0){
     if(S.hun>=95){say("もう おなかいっぱい");SFX.move();return;}
@@ -383,8 +393,7 @@ gc.onclick=function(e){if(G){tapG();return;}if(!S.intro||S.gone)return;if(wake()
 document.getElementById("tw").onclick=function(){document.body.classList.toggle("widget");};
 var sb=document.getElementById("snd");function sl(){sb.textContent="おと:"+(mute?"OFF":"ON");}sl();
 sb.onclick=function(){mute=!mute;try{localStorage.setItem("kagamiMute",mute?"1":"0");}catch(e){}sl();if(!mute){ac();SFX.ok();}};
-var rsT=0;function rsArm(){var b=document.getElementById("rs"),n=Date.now();if(n-rsT<4000){rsT=0;b.textContent="はじめから";return true;}rsT=n;b.textContent="もう一度おすと はじめから";setTimeout(function(){if(rsT&&Date.now()-rsT>=4000){rsT=0;b.textContent="はじめから";}},4100);return false;}
-document.getElementById("rs").onclick=function(){if(rsArm()){S=fresh();last=0;anim=null;G=null;Q=[];iT=0;iPh=-1;wx=tx=80;warned=0;save();ui();}};
+document.getElementById("rs").onclick=function(){if(confirm("はじめからにしますか？")){S=fresh();last=0;anim=null;G=null;Q=[];iT=0;iPh=-1;wx=tx=80;warned=0;save();ui();}};
 var se=document.getElementById("sea");
 if(se){Object.keys(SEAS).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=SEAS[k].n;se.appendChild(o);});se.value=seasonOv;
  se.onchange=function(){seasonOv=se.value;try{localStorage.setItem("kagamiSeason",seasonOv);}catch(e){}var sk=season();if(SEAS[sk].msg&&S.intro&&!S.gone)say(SEAS[sk].msg);ui();};}
