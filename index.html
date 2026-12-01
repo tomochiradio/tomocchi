@@ -365,7 +365,7 @@ function room(){
 }
 function spr(r,c,x,flip,sh){
   var im=SP,cw=84,ch=96,k=1;
-  if(sh&&LVok){im=LVc;cw=LVc.width/4;ch=cw*96/84;if(r===3)k=.86;else if(r===4)k=.85;}   /* 照れ(行3)・かたもみ(行4)は大きく見えるので、足元をそろえて少し小さく */
+  if(sh&&LVok){im=LVc;cw=LVc.width/4;ch=cw*96/84;k=[.87,.86,.88,.86,.85][r]||1;}   /* ハグ・キス・そいね・照れ・かたもみ(行0〜4)は大きく見えるので、足元をそろえて少し小さく */
   var w=Math.round(84*k),h=Math.round(96*k),dy=22+96-h,dx=Math.round(x)-Math.round(w/2);
   if(flip<0){g.save();g.translate(Math.round(x),0);g.scale(-1,1);g.drawImage(im,c*cw,r*ch,cw,ch,-Math.round(w/2),dy,w,h);g.restore();}
   else g.drawImage(im,c*cw,r*ch,cw,ch,dx,dy,w,h);
