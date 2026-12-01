@@ -342,7 +342,7 @@ function girl(){
     return;
   }
   if(S.gone){gc.style.filter="none";icon(6,64,84,32);return;}
-  if(G){gc.style.filter="hue-rotate("+HUE[trait()]+"deg)";drawGame(n);return;}
+  if(G){gc.style.filter="none";drawGame(n);return;}
   var r=R.idle,c=0,x=wx,sleeping=n-lastAct>60000,a=anim&&n<anim.end?anim:null,m="",ns=nstate();
   if(a){r=a.r;c=a.f[Math.floor((n-a.t0)/a.ms)%a.f.length];x=wx;
     if(r===R.jump&&mi===2&&!a.sh&&a.end-n<2600)icon(7,x+14+Math.round(Math.sin(n/120)*10),92,32);}
@@ -364,7 +364,7 @@ function girl(){
   spr(r,c,x,r===R.walk&&!a?face:1,a&&a.sh);
   if(n<heartT||(hearts().indexOf("♡")<0&&!a&&!m&&Math.floor(n/9000)%2===0&&n%9000<1600)){
     var rise=Math.floor((n%9000)/400);drawHeart(Math.round(x)+22,28-(n<heartT?Math.floor((heartT-n)<800?(800-(heartT-n))/200:0):rise));}
-  gc.style.filter="hue-rotate("+HUE[trait()]+"deg)";
+  gc.style.filter="none";
   for(var fi=FX.length-1;fi>=0;fi--){var fx=FX[fi],ag=n-fx.t;if(ag>1700){FX.splice(fi,1);continue;}if(ag<0)continue;drawHeart(Math.round(fx.x+Math.sin(ag/260+fi)*4),Math.round(fx.y-ag*.03));}
   if(!view&&!sleeping){if(ICON[mi]>=0)icon(ICON[mi],4,20,16);else if(mi===3){drawHeart(6,22);drawHeart(13,26);}else{g.fillStyle="#5a4a7a";g.fillRect(4,20,16,10);g.fillStyle="#fff";g.fillRect(5,21,14,8);g.fillStyle="#ee6f95";g.fillRect(8,24,2,2);g.fillRect(11,24,2,2);g.fillRect(14,24,2,2);}}
 }
