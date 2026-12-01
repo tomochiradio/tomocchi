@@ -315,7 +315,41 @@ var PAMB={
  birthday:function(t){var cs=["#f6a0b8","#ffd84a","#9ad0f0","#c0a0f0"];for(var x=2;x<160;x+=10){var c=cs[(x/10)%4];rc(x,2,8,2,"#c9a0b0");rc(x,4,7,2,c);rc(x+1,6,5,2,c);rc(x+2,8,3,2,c);}},
  tsukimi:function(t){var R=[[3,6],[2,10],[1,12],[1,12],[0,14],[0,14],[0,14],[0,14],[0,14],[0,14],[1,12],[1,12],[2,10],[3,6]];R.forEach(function(r,j){rc(98+r[0],6+j,r[1],1,"#fff3b0");});rc(103,10,3,2,"#f0e090");rc(108,14,3,3,"#f0e090");}
 };
-function drawProps(sk,t){var r=PRI[sk];if(r===undefined||!PR.complete||!PR.naturalWidth)return;
+/* 季節ごとの小物の置き場所(おはなみ以外)。i=絵の番号(0:32px 1:26px 2:24px) x=左はし b=足もとのy s=ばいりつ sh=棚の上 hang=上からつるす
+   大きい置物は左に大きく、棚の上と右の床にほかの小物を並べる。ひなまつりは左にひな壇(2だん)をつくる */
+var PLAY={
+ shogatsu:[{i:1,x:2,b:106,s:2},{i:0,x:126,b:100},{i:2,x:130,b:52,sh:1}],
+ christmas:[{i:0,x:0,b:106,s:2},{i:1,x:129,b:100},{i:2,x:130,b:52,sh:1}],
+ valentine:[{i:1,x:2,b:106,s:2},{i:0,x:126,b:100},{i:2,x:130,b:52,sh:1}],
+ hina:[{pre:"hina",i:0,x:5,b:86,s:1.5},{i:1,x:129,b:100},{i:2,x:130,b:52,sh:1}],
+ tanabata:[{i:0,x:0,b:106,s:2},{i:1,x:129,b:100},{i:2,x:130,b:52,sh:1}],
+ halloween:[{i:0,x:2,b:106,s:1.5},{i:1,x:129,b:100},{i:2,x:130,b:52,sh:1}],
+ setsubun:[{i:1,x:2,b:106,s:2},{i:0,x:126,b:100},{i:2,x:130,b:52,sh:1}],
+ natsumatsuri:[{i:2,x:4,b:106,s:2},{i:0,x:126,b:42,hang:1},{i:1,x:129,b:100}],
+ tsukimi:[{i:1,x:2,b:106,s:2},{i:0,x:124,b:52,sh:1},{i:2,x:130,b:100}],
+ birthday:[{i:0,x:2,b:106,s:1.5},{i:1,x:129,b:100},{i:2,x:130,b:52,sh:1}]
+};
+var PPRE={
+ hina:function(){
+  rc(2,96,58,10,"#c9475b");rc(2,96,58,1,"#f0d49a");rc(2,105,58,1,"#8c2c40");
+  rc(6,86,50,10,"#d85c70");rc(6,86,50,1,"#f0d49a");rc(6,95,50,1,"#8c2c40");
+  for(var x=9;x<56;x+=10){rc(x+1,98,2,1,"#f6b7c8");rc(x,99,4,2,"#f6b7c8");rc(x+1,101,2,1,"#f6b7c8");}
+  for(x=12;x<52;x+=10){rc(x+1,88,2,1,"#f6b7c8");rc(x,89,4,2,"#f6b7c8");rc(x+1,91,2,1,"#f6b7c8");}
+ }
+};
+function drawProps(sk,t){
+  var P=PLAY[sk];
+  if(!P){drawPropsOld(sk,t);return;}   /* おはなみ(外の背景)は今までどおり */
+  if(!(PR.complete&&PR.naturalWidth>0))return;
+  bg.imageSmoothingEnabled=false;
+  var sx=[0,PSZ[0],PSZ[0]+PSZ[1]],r=PRI[sk],j,o,w;
+  for(j=0;j<P.length;j++)if(P[j].sh){bg.fillStyle="#a98558";bg.fillRect(116,52,44,3);bg.fillStyle="#7a5a3a";bg.fillRect(116,55,44,1);bg.fillRect(121,56,2,5);bg.fillRect(153,56,2,5);break;}
+  for(j=0;j<P.length;j++){o=P[j];w=Math.round(PSZ[o.i]*(o.s||1));
+    if(o.pre&&PPRE[o.pre])PPRE[o.pre]();
+    if(o.hang)rc(Math.round(o.x+w/2)-1,0,2,o.b-w,"#7a5a3a");
+    bg.drawImage(PR,sx[o.i],r*PCH+PCH-PSZ[o.i],PSZ[o.i],PSZ[o.i],o.x,o.b-w,w,w);}
+}
+function drawPropsOld(sk,t){var r=PRI[sk];if(r===undefined||!PR.complete||!PR.naturalWidth)return;
   bg.imageSmoothingEnabled=false;
   bg.fillStyle="#a98558";bg.fillRect(116,52,44,3);bg.fillStyle="#7a5a3a";bg.fillRect(116,55,44,1);bg.fillRect(121,56,2,5);bg.fillRect(153,56,2,5);
   var sx=[0,PSZ[0],PSZ[0]+PSZ[1]],px=[128,106,130],pb=[98,100,52];
@@ -375,7 +409,7 @@ function room(){
 }
 function spr(r,c,x,flip,sh){
   var im=SP,cw=84,ch=96,k=1;
-  if(sh&&LVok){im=LVc;cw=LVc.width/4;ch=cw*96/84;k=[.87,.86,.88,.86,.85,.86][r]||1;}   /* ハグ・キス・そいね・照れ・かたもみ・せなかながし(行0〜5)は大きく見えるので、足元をそろえて少し小さく */
+  if(sh&&LVok){im=LVc;cw=LVc.width/4;ch=cw*96/84;k=[.87,.86,.88,.86,.85,.86,1,.84][r]||1;}   /* ハグ・キス・そいね・照れ・かたもみ・せなかながし(行0〜5)とつんつん(行7)は大きく見えるので、足元をそろえて少し小さく */
   var w=Math.round(84*k),h=Math.round(96*k),dy=22+96-h,dx=Math.round(x)-Math.round(w/2);
   if(flip<0){g.save();g.translate(Math.round(x),0);g.scale(-1,1);g.drawImage(im,c*cw,r*ch,cw,ch,-Math.round(w/2),dy,w,h);g.restore();}
   else g.drawImage(im,c*cw,r*ch,cw,ch,dx,dy,w,h);
